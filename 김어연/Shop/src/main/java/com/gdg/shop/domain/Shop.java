@@ -16,7 +16,7 @@ public class Shop {
     private Long id;
 
     @Column(name = "product_name", nullable = false)
-    private String productname;
+    private String productName;
 
     @Column(nullable = false)
     private Integer price;
@@ -30,18 +30,17 @@ public class Shop {
     private User user;
 
     @Builder
-    public Shop(String productname, Integer price, Integer quantity, User user) {
-        this.productname = productname;
+    public Shop(String productName, Integer price, Integer quantity, User user) {
+        this.productName = productName;
         this.price = price;
         this.quantity = quantity;
         this.user = user;
     }
 
-    public Shop update(Shop shop) {
-        this.productname = shop.productname;
-        this.price = shop.price;
-        this.quantity = shop.quantity;
-        this.user = shop.user;
+    public Shop update(String productName, Integer price, Integer quantity) {
+        this.productName = productName;
+        this.price = price;
+        this.quantity = quantity;
         return this;
     }
 }
