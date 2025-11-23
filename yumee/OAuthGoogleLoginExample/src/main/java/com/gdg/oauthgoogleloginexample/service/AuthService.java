@@ -4,6 +4,8 @@ import com.gdg.oauthgoogleloginexample.domain.Role;
 import com.gdg.oauthgoogleloginexample.domain.User;
 import com.gdg.oauthgoogleloginexample.dto.TokenDto;
 import com.gdg.oauthgoogleloginexample.dto.userDto.UserInfoResponseDto;
+import com.gdg.oauthgoogleloginexample.exception.CustomErrorCode;
+import com.gdg.oauthgoogleloginexample.exception.CustomException;
 import com.gdg.oauthgoogleloginexample.jwt.TokenProvider;
 import com.gdg.oauthgoogleloginexample.repository.UserRepository;
 import com.google.gson.Gson;
@@ -55,14 +57,14 @@ public class AuthService {
             return gson.fromJson(json, TokenDto.class).getAccessToken();
         }
 
-        throw new RuntimeException("구글 엑세스 토큰을 가져오는데 실패했습니다.");
+        throw new CustomException(CustomErrorCode.GOOGLE_ACCESS_TOKEN_FETCH_FAILED);
     }
 
     public TokenDto loginOrSignUp(String googleAccessToken) {
         UserInfoResponseDto userInfoResponseDto = getUserInfo(googleAccessToken);
 
         if (!userInfoResponseDto.getVerifiedEmail()) {
-            throw new RuntimeException("이메일 인증이 되지 않은 유저입니다.");
+            throw new CustomException(CustomErrorCode.EMAIL_NOT_AUTHORIZED);
         }
 
         User user = userRepository.findByEmail(userInfoResponseDto.getEmail()).orElseGet(() ->
@@ -94,13 +96,13 @@ public class AuthService {
             return gson.fromJson(json, UserInfoResponseDto.class);
         }
 
-        throw new RuntimeException("유저 정보를 가져오는데 실패했습니다.");
+        throw new CustomException(CustomErrorCode.GOOGLE_USER_INFO_FETCH_FAILED);
     }
 
     public User getUser(Principal principal) {
         Long id = Long.parseLong(principal.getName());
 
         return userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+                .orElseThrow(() -> new CustomException(CustomErrorCode.USER_NOT_FOUND));
     }
 }

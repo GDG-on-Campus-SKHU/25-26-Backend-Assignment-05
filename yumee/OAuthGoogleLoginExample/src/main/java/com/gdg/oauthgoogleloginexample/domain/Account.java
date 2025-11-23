@@ -17,17 +17,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Account {
     @Id
-    @Column(name = "ACCOUNT_ID", nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "ACCOUNT_NAME", nullable = false)
     private String accountName;
 
-    @Column(name = "ACCOUNT_NUM", nullable = false)
     private String accountNum;
 
-    @Column(name = "ACCOUNT_BALANCE", nullable = false)
     private Long balance;
 
     @OneToOne(fetch = FetchType.LAZY)

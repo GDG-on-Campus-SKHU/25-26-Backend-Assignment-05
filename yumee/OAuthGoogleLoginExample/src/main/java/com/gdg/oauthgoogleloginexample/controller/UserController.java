@@ -14,7 +14,7 @@ public class UserController {
 
     private final AuthService authService;
 
-    @GetMapping("/getUser")
+    @GetMapping("/user")
     public User getUser(Principal principal) {
         return authService.getUser(principal);
     }

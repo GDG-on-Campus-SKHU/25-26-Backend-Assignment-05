@@ -2,6 +2,8 @@ package com.gdg.oauthgoogleloginexample.jwt;
 
 import com.gdg.oauthgoogleloginexample.domain.User;
 import com.gdg.oauthgoogleloginexample.dto.TokenDto;
+import com.gdg.oauthgoogleloginexample.exception.CustomErrorCode;
+import com.gdg.oauthgoogleloginexample.exception.CustomException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
@@ -60,7 +62,7 @@ public class TokenProvider {
         Claims claims = parseClaims(accessToken);
 
         if (claims.get("auth") == null) {
-            throw new RuntimeException("권한 정보가 없는 토큰입니다.");
+            throw new CustomException(CustomErrorCode.TOKEN_AUTH_NOT_FOUND);
         }
 
         Collection<? extends GrantedAuthority> authorities = Arrays.stream(claims.get("auth").toString().split(","))

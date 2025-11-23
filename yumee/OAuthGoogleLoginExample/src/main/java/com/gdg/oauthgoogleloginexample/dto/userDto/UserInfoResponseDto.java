@@ -2,9 +2,9 @@ package com.gdg.oauthgoogleloginexample.dto.userDto;
 
 import com.gdg.oauthgoogleloginexample.domain.Role;
 import com.google.gson.annotations.SerializedName;
-import lombok.Data;
+import lombok.Getter;
 
-@Data
+@Getter
 public class UserInfoResponseDto {
 
     private String id;
