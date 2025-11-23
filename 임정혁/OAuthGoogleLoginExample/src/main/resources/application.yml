@@ -1,0 +1,31 @@
+spring:
+    application:
+        name: OAuthGoogleLoginExample
+    config:
+        import: optional:file:./application-secret.yml
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+    jpa:
+        database: mysql
+        database-platform: org.hibernate.dialect.MySQLDialect
+        hibernate:
+            ddl-auto: create
+        show-sql: true
+        properties:
+            hibernate:
+                format_sql: false
+                use_sql_comments: true
+    mvc:
+        throw-exception-if-no-handler-found: true
+    web:
+        resources:
+            add-mappings: false
+
+server:
+    error:
+        include-message: always
+        include-binding-errors: always
+        include-stacktrace: on_param
+        include-exception: true
+        whitelabel:
+            enabled: false
